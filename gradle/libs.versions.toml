@@ -2,8 +2,8 @@
 
 [versions]
 agp = "9.5.3"
-kotlin = "2.4.0"
-activity = "1.12.0"
+kotlin = "2.5.0"
+activity = "1.13.1"
 lifecycle = "2.11.1"
 material3 = "1.5.0"
 materialIcons = "1.7.8"
