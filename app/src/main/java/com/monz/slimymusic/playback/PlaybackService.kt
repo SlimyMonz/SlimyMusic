@@ -7,6 +7,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.Futures
+import com.google.common.util.concurrent.ListenableFuture
 
 /** Owns the audio player, so music keeps playing when the app is in the background. */
 class PlaybackService : MediaSessionService() {
@@ -47,7 +48,7 @@ class PlaybackService : MediaSessionService() {
             mediaSession: MediaSession,
             controller: MediaSession.ControllerInfo,
             mediaItems: List<MediaItem>,
-        ) = Futures.immediateFuture(
+        ): ListenableFuture<List<MediaItem>> = Futures.immediateFuture(
             mediaItems.map { item -> item.buildUpon().setUri(item.mediaId).build() }.toMutableList(),
         )
     }
