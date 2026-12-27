@@ -16,5 +16,5 @@ data class Album(
 fun groupIntoAlbums(songs: List<Song>): List<Album> =
     songs
         .groupBy { it.albumId }
-        .map { (id, albumSongs) -> Album(id, albumSongs) }
+        .map { [id, albumSongs] -> Album(id, albumSongs) }
         .sortedBy { it.coverSong.album.lowercase() }
