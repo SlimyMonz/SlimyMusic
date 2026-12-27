@@ -22,7 +22,7 @@ import com.monz.slimymusic.ui.settings.SettingsUiState
 import com.monz.slimymusic.ui.settings.SettingsViewModel
 
 /**
- * The area between the top and bottom bars. Settings is always available; the library tabs first
+ * The area between the top and bottom bars. Settings are always available; the library tabs first
  * need permission, a finished scan and at least one song.
  */
 @Composable
