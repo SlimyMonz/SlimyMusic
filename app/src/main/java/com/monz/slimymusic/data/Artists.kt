@@ -14,11 +14,11 @@ fun groupIntoArtists(songs: List<Song>): List<Artist> {
     val artistsByKey = linkedMapOf<String, Pair<String, MutableList<Song>>>()
     for (song in songs) {
         for (name in splitArtists(song.albumArtist)) {
-            val (_, artistSongs) = artistsByKey.getOrPut(name.lowercase()) { name to mutableListOf() }
+            val [_, artistSongs] = artistsByKey.getOrPut(name.lowercase()) { name to mutableListOf() }
             artistSongs.add(song)
         }
     }
     return artistsByKey.values
-        .map { (name, artistSongs) -> Artist(name, artistSongs) }
+        .map { [name, artistSongs] -> Artist(name, artistSongs) }
         .sortedBy { it.name.lowercase() }
 }
